@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>포켓볼 | 3D 온라인 1대1</title>
+<meta name="description" content="들어온 사람과 바로 하는 3D 포켓볼.">
+<meta property="og:title" content="포켓볼 한 판 칠래?">
+<meta property="og:description" content="링크만 열면 바로 1대1. 에잇볼, 나인볼">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c2226">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%2315171a'/><circle cx='16' cy='16' r='7.5' fill='%23f6f1e4'/><circle cx='16' cy='13.4' r='2' fill='none' stroke='%2315171a' stroke-width='1.6'/><circle cx='16' cy='18.2' r='2.6' fill='none' stroke='%2315171a' stroke-width='1.6'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body data-screen="home">
+<div id="stage" aria-hidden="true"></div>
+
+<main id="home" class="panel">
+  <h1>포켓볼</h1>
+  <p class="lead">겨누고, 당겼다가, 놓으세요.</p>
+
+  <fieldset class="rules">
+    <legend>종목</legend>
+    <label><input type="radio" name="rule" value="eight" checked>
+      <span class="rname">에잇볼</span><span class="wait" data-wait="eight"></span>
+      <span class="rdesc">내 무늬 일곱 개를 다 넣고 8번을 넣으면 승리.</span></label>
+    <label><input type="radio" name="rule" value="nine">
+      <span class="rname">나인볼</span><span class="wait" data-wait="nine"></span>
+      <span class="rdesc">가장 낮은 번호부터 맞혀요. 9번을 넣으면 승리.</span></label>
+  </fieldset>
+
+  <label class="nick">닉네임 <input id="nick" maxlength="10" autocomplete="off" spellcheck="false"></label>
+
+  <button id="quick" class="primary">상대 찾기</button>
+  <div class="row">
+    <button id="invite">친구 초대</button>
+    <button id="local">한 화면에서 둘이</button>
+  </div>
+</main>
+
+<section id="wait" class="panel" aria-live="polite">
+  <div class="pulse" aria-hidden="true"><i></i><i></i></div>
+  <h2 id="waitTitle"></h2>
+  <p id="waitText"></p>
+  <div id="linkBox"><input id="link" readonly aria-label="초대 링크"><button id="copy" class="primary">링크 복사</button></div>
+  <button id="cancel">그만두기</button>
+</section>
+
+<section id="game">
+  <div class="plate" id="p1"><div><b></b><small></small><span class="left"></span></div><time></time><span class="bar"></span></div>
+  <div class="plate" id="p2"><div><b></b><small></small><span class="left"></span></div><time></time><span class="bar"></span></div>
+  <div id="status" role="status"></div>
+  <div id="tools">
+    <div id="power" role="slider" tabindex="0" aria-label="힘. 아래로 당겼다가 놓으면 칩니다" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="fill"></i><i class="grip"></i><span>당기기</span></div>
+    <div id="spin" role="img" aria-label="당점. 흰 공의 어디를 칠지 정합니다"><i></i></div>
+    <small>당점</small>
+  </div>
+  <nav>
+    <button id="view">위에서 보기</button>
+    <button id="sound">소리 끄기</button>
+    <button id="resign">기권</button>
+    <button id="leave">나가기</button>
+  </nav>
+</section>
+
+<section id="over" role="dialog" aria-labelledby="overTitle" hidden>
+  <h2 id="overTitle"></h2>
+  <p id="overText"></p>
+  <button id="again" class="primary">한 판 더</button>
+  <div class="row"><button id="look">탁자 보기</button><button id="home2">처음으로</button></div>
+</section>
+
+<div id="toast" role="alert"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
